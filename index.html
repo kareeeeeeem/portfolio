@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#43141C">
-<title>Kareem Emad | Senior Flutter & Full-Stack Developer</title>
+<meta name="description" content="Kareem Emad — Senior Mobile Developer (Flutter) & Full-Stack Engineer. 6+ years building production Android, iOS, Web and backend solutions with Flutter, Node.js, Firebase and Supabase.">
+<title>Kareem Emad | Senior Mobile Developer & Full-Stack Engineer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
 <style>
@@ -15,6 +16,7 @@
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{font-family:"DM Sans",Arial,sans-serif;background:var(--wine);color:var(--white);line-height:1.6}
+  body.no-scroll{overflow:hidden}
   a{color:inherit;text-decoration:none}
   .container{max-width:1100px;margin:0 auto;padding:0 24px}
   h1,h2,h3,.num{font-family:"Playfair Display",Georgia,serif;font-weight:700;line-height:1.05}
@@ -47,6 +49,9 @@
   .role span{color:var(--gold)}
   .hero p.lead{font-size:19px;max-width:560px;opacity:.95;margin-bottom:32px}
   .hero .actions{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-social{display:flex;gap:18px;flex-wrap:wrap;margin-top:26px;font-weight:700;font-size:14px}
+  .hero-social a{color:var(--gold);border-bottom:1px solid transparent}
+  .hero-social a:hover{border-color:var(--gold)}
   .photo-wrap{position:relative;padding:12px;border:1px solid var(--gold);max-width:300px;margin-left:auto}
   .photo-wrap::before{content:"";position:absolute;inset:-12px 20px 20px -12px;border:1px solid var(--line);z-index:-1}
   .photo{aspect-ratio:4/5;background-position:center 20%;background:var(--wine-2) center/cover no-repeat;display:grid;place-items:center;font-family:"Playfair Display",serif;font-size:80px;color:var(--gold)}
@@ -58,11 +63,17 @@
   .two-col{display:grid;grid-template-columns:1fr 1fr;gap:70px}
   .big{font-size:clamp(44px,6vw,86px)}
   .about p{margin-bottom:16px;font-size:16.5px}
+  .highlights{display:flex;gap:26px;flex-wrap:wrap;margin-top:30px}
+  .highlights div{flex:1;min-width:120px}
+  .highlights b{display:block;font-family:"Playfair Display",serif;font-size:34px;line-height:1}
+  .highlights span{font-size:13px;font-weight:700;opacity:.75}
   .skills{display:grid;grid-template-columns:1fr 2fr;gap:50px;margin-top:100px}
   .skills h3{font-size:30px;margin-bottom:8px}
-  .skill-grid{display:grid;grid-template-columns:repeat(3,1fr)}
-  .skill-grid li{list-style:none;padding:14px 10px;border-bottom:1px solid rgba(67,20,28,.12);font-weight:700;font-size:15px}
-  .skill-grid li::before{content:"•";margin-right:10px}
+  .skill-groups{display:grid;gap:26px}
+  .skill-group h4{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;opacity:.75;margin-bottom:10px}
+  .skill-grid{display:grid;grid-template-columns:repeat(3,1fr);list-style:none}
+  .skill-grid li{padding:12px 10px;border-bottom:1px solid rgba(67,20,28,.12);font-weight:700;font-size:14.5px}
+  .skill-grid li::before{content:"•";margin-right:10px;color:var(--gold)}
 
   /* PROJECTS */
   .projects{background:var(--wine-dark)}
@@ -71,17 +82,79 @@
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
   .card{background:var(--white);color:var(--wine);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:.25s}
   .card:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.35)}
-  .card .num{background:var(--wine);color:var(--gold);font-size:70px;padding:30px 26px 10px}
   .card .body{padding:32px 40px;display:flex;flex-direction:column;flex:1}
-  .card.wide{grid-column:1/-1;display:grid;grid-template-columns:300px 1fr}
-  .card.wide .num{display:grid;place-items:center;font-size:84px}
+  .card.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(300px,380px) 1fr}
   .card h3{font-size:clamp(28px,3vw,42px);margin-bottom:16px}
   .card p{font-size:16px;margin-bottom:20px}
+  .card .metric{font-weight:700;font-size:14.5px;color:var(--wine);background:rgba(232,193,95,.28);border-left:4px solid var(--gold);padding:10px 14px;border-radius:4px}
   .card ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
   .card li{border:1px solid rgba(67,20,28,.18);border-radius:30px;padding:6px 12px;font-size:13px;font-weight:700}
   .card .foot{margin-top:auto;border-top:1px solid rgba(67,20,28,.12);padding-top:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
   .card .foot a{font-weight:700;border-bottom:1px solid;margin-right:14px}
   .card .foot small{font-weight:700;font-size:12px;opacity:.8}
+
+  /* PROJECT MEDIA / SHOWCASE */
+  .stage{position:relative;overflow:hidden;display:grid;place-items:center;min-height:300px;padding:26px 18px;
+    background:radial-gradient(120% 90% at 15% 0%, rgba(232,193,95,.38), transparent 55%),
+               radial-gradient(90% 80% at 100% 100%, rgba(78,28,37,.95), transparent 62%),
+               linear-gradient(160deg,#4E1C25,#1c070b)}
+  .stage.clickable{cursor:zoom-in}
+  .stage.clickable::after{content:"⤢";position:absolute;top:14px;right:14px;z-index:6;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;font-size:16px;color:var(--gold);background:rgba(48,14,20,.78);border:1px solid var(--line);opacity:0;transform:scale(.85);transition:.25s}
+  .stage.clickable:hover::after{opacity:1;transform:scale(1)}
+  .badge{position:absolute;top:12px;left:12px;z-index:5;font-family:"Playfair Display",serif;font-weight:800;font-size:32px;line-height:1;color:var(--gold);background:rgba(48,14,20,.72);border:1px solid var(--line);border-radius:10px;padding:4px 12px;backdrop-filter:blur(6px)}
+  .shots{position:absolute;bottom:12px;right:12px;z-index:5;font-size:11px;font-weight:700;letter-spacing:1px;color:var(--gold);background:rgba(48,14,20,.72);border:1px solid var(--line);border-radius:20px;padding:5px 12px;backdrop-filter:blur(6px)}
+  .phones{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:250px}
+  .card.wide .phones{height:330px}
+  .phone{position:relative;height:100%;aspect-ratio:9/18.5;border-radius:22px;border:5px solid #140508;background:#000;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.55),0 0 0 1px rgba(232,193,95,.35)}
+  .phone::before{content:"";position:absolute;top:7px;left:50%;transform:translateX(-50%);width:34%;height:10px;border-radius:20px;background:#140508;z-index:2}
+  .phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
+  .phone.main{position:relative;z-index:2;transition:transform .45s ease}
+  .stage.clickable:hover .phone.main{transform:translateY(-5px)}
+  .phone.side{position:absolute;top:50%;height:88%;opacity:.92;filter:saturate(.92)}
+  .phone.side.left{left:50%;transform:translate(-50%,-50%) translateX(-64%) rotate(-9deg) scale(.92)}
+  .phone.side.right{left:50%;transform:translate(-50%,-50%) translateX(64%) rotate(9deg) scale(.92)}
+  .phone.ghost{padding:36px 11px 14px;display:flex;flex-direction:column;gap:9px;background:linear-gradient(165deg,#2d0f15,#190609)}
+  .phone.ghost .ghero{height:30%;border-radius:8px;background:rgba(232,193,95,.16);animation:pulse 2.4s ease-in-out infinite}
+  .phone.ghost .gline{display:block;height:7px;border-radius:6px;background:rgba(232,193,95,.25);animation:pulse 2.4s ease-in-out infinite}
+  .phone.ghost .gline:nth-child(2){animation-delay:.2s}
+  .phone.ghost .gline:nth-child(3){animation-delay:.4s}
+  .phone.ghost .gline:nth-child(4){animation-delay:.6s}
+  .phone.ghost .gline:nth-child(5){animation-delay:.8s}
+  .phone.ghost .gline:nth-child(6){animation-delay:1s}
+  .gline.w90{width:90%}.gline.w80{width:80%}.gline.w70{width:70%}.gline.w60{width:60%}.gline.w50{width:50%}
+  @keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+  .coming{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:10px;letter-spacing:1.5px;font-weight:700;color:var(--gold);opacity:.85}
+  .browser{position:relative;z-index:1;width:100%;max-width:440px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#120507;box-shadow:0 24px 50px rgba(0,0,0,.55)}
+  .browser-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#2a0c11;border-bottom:1px solid rgba(232,193,95,.22)}
+  .browser-bar i{width:8px;height:8px;border-radius:50%;background:rgba(232,193,95,.55)}
+  .browser-bar .pill{flex:1;height:12px;border-radius:8px;background:rgba(255,255,255,.12);margin-left:8px}
+  .browser .bimg{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top top}
+
+  /* LIGHTBOX */
+  .lb{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;background:rgba(20,6,9,.92);backdrop-filter:blur(16px);opacity:0;pointer-events:none;transition:opacity .3s ease}
+  .lb.open{opacity:1;pointer-events:auto}
+  .lb-head{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 24px;border-bottom:1px solid var(--line);background:rgba(48,14,20,.6)}
+  .lb-title{font-family:"Playfair Display",serif;font-weight:700;font-size:clamp(18px,2.4vw,26px);color:var(--gold);line-height:1.15}
+  .lb-sub{font-size:12px;font-weight:700;letter-spacing:1.2px;opacity:.8;margin-top:3px}
+  .lb-close{flex:0 0 auto;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(232,193,95,.1);color:var(--gold);font-size:18px;cursor:pointer;transition:.2s}
+  .lb-close:hover{background:var(--gold);color:var(--wine)}
+  .lb-main{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:16px;padding:20px 18px 6px}
+  .lb-stage{flex:1;min-width:0;height:100%;display:flex;align-items:center;justify-content:center}
+  .lb-shot{max-height:100%;max-width:100%;object-fit:contain;display:block;border-radius:16px;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.65);animation:shotIn .35s ease}
+  .lb-device{height:100%;max-height:640px;aspect-ratio:9/18.5;border-radius:34px;border:8px solid #120507;background:#000;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.65),0 0 0 1px rgba(232,193,95,.4);animation:shotIn .35s ease;position:relative}
+  .lb-device::before{content:"";position:absolute;top:12px;left:50%;transform:translateX(-50%);width:32%;height:16px;border-radius:20px;background:#120507;z-index:2}
+  .lb-device img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
+  @keyframes shotIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+  .lb-arrow{flex:0 0 auto;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(232,193,95,.1);color:var(--gold);font-size:26px;line-height:1;cursor:pointer;transition:.2s;display:grid;place-items:center;padding-bottom:4px}
+  .lb-arrow:hover{background:var(--gold);color:var(--wine)}
+  .lb-arrow:disabled{opacity:.25;cursor:default;pointer-events:none}
+  .lb-thumbs{display:flex;gap:10px;justify-content:center;align-items:center;padding:14px 20px 20px;overflow-x:auto;min-height:96px}
+  .lb-thumb{flex:0 0 auto;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;background:#120507;cursor:pointer;opacity:.55;transition:.2s}
+  .lb-thumb:hover{opacity:.85}
+  .lb-thumb.active{opacity:1;border-color:var(--gold);transform:translateY(-2px)}
+  .lb-thumb.portrait{width:36px;height:72px}
+  .lb-thumb.landscape{width:96px;height:60px}
+  .lb-thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
 
   /* EXPERIENCE */
   .timeline{border-left:2px solid var(--gold);padding-left:28px}
@@ -89,9 +162,20 @@
   .job::before{content:"";position:absolute;left:-36px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--gold);border:3px solid var(--cream)}
   .job h3{font-size:24px}
   .job .when{font-weight:700;font-size:14px;opacity:.7;margin:4px 0 8px}
+  .job a{font-weight:700;border-bottom:1px solid var(--wine)}
   .cv-card{margin-top:40px;border:1px solid rgba(67,20,28,.15);border-radius:12px;padding:30px;background:#fff}
   .cv-card h3{font-size:26px;margin-bottom:8px}
   .cv-card p{margin-bottom:18px}
+  .extra-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:70px}
+  .extra-card{border:1px solid rgba(67,20,28,.15);border-radius:12px;padding:28px;background:#fff}
+  .extra-card h3{font-size:24px;margin-bottom:12px}
+  .extra-card p,.extra-card li{font-size:15.5px}
+  .extra-card ul{list-style:none}
+  .extra-card li{padding:6px 0;border-bottom:1px solid rgba(67,20,28,.1)}
+  .extra-card li:last-child{border:0}
+  .extra-card li b{display:block}
+  .extra-card li span{opacity:.75;font-size:14px}
+  .extra-card .note{margin-top:12px;padding:12px 14px;background:rgba(232,193,95,.22);border-left:4px solid var(--gold);border-radius:4px;font-size:14.5px;font-weight:700}
 
   /* CONTACT */
   .contact h2{color:var(--gold);max-width:600px}
@@ -114,14 +198,20 @@
     .menu-btn{display:block}
     .links{display:none;position:absolute;top:76px;left:0;right:0;background:var(--wine);flex-direction:column;padding:20px 24px;border-bottom:1px solid var(--line)}
     .links.open{display:flex}
-    .hero .container,.two-col,.skills,.projects .intro,.grid{grid-template-columns:1fr}
+    .hero .container,.two-col,.skills,.projects .intro,.grid,.extra-grid{grid-template-columns:1fr}
     .photo-wrap,.photo-tags{margin:0 auto}
     .card.wide{grid-template-columns:1fr}
-    .card.wide .num{place-items:start;font-size:70px;padding:30px 26px 10px}
     .card .body{padding:26px}
+    .phones{height:230px}
+    .card.wide .phones{height:260px}
     .skill-grid{grid-template-columns:1fr 1fr}
     .contact-grid{grid-template-columns:1fr}
     section.pad{padding:80px 0}
+    .lb-head{padding:12px 16px}
+    .lb-main{padding:14px 8px 4px;gap:6px}
+    .lb-arrow{width:36px;height:36px;font-size:20px}
+    .lb-device{max-height:56vh;border-width:6px;border-radius:26px}
+    .lb-thumbs{padding:10px 12px 14px;min-height:78px}
   }
 </style>
 </head>
@@ -148,11 +238,17 @@
     <div class="reveal">
       <div class="eyebrow">Based in Egypt, building for mobile, web &amp; backend</div>
       <h1>Kareem <span>Emad.</span></h1>
-      <div class="role">Senior Flutter Developer &nbsp;/&nbsp; <span>Full-Stack (Flutter + Node.js)</span></div>
-      <p class="lead">Building production-ready Android, iOS, Web and backend solutions with Flutter, Node.js, Firebase and Supabase — with clean architecture and complete product delivery.</p>
+      <div class="role">Senior Mobile Developer <span>/ Flutter &amp; Full-Stack Engineer</span></div>
+      <p class="lead">6+ years building production-ready Android, iOS, Web and backend solutions with Flutter/Dart, Node.js/Express, Firebase and Supabase — clean architecture, secure authentication, payments, CI/CD and complete product delivery.</p>
       <div class="actions">
         <a href="#projects" class="btn btn-gold">Explore my work ↓</a>
         <a href="#contact" class="btn btn-outline">Start a conversation</a>
+      </div>
+      <div class="hero-social">
+        <a href="https://www.linkedin.com/in/kareem-emad-1a4827387/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://github.com/kareeeeeeem" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://www.upwork.com/freelancers/~017dd104ab82aa1939" target="_blank" rel="noopener">Upwork ↗</a>
+        <a href="https://kareeeeeeem.github.io/" target="_blank" rel="noopener">Portfolio ↗</a>
       </div>
     </div>
     <div class="reveal">
@@ -169,12 +265,17 @@
     <div class="two-col">
       <div class="reveal">
         <h2 class="big">Clean apps.<br>Real products.</h2>
-        <p style="margin-top:24px;font-size:17px">I build dependable mobile apps and the backends that power them — from architecture to the store release.</p>
+        <p style="margin-top:24px;font-size:17px">Senior Mobile Developer and Full-Stack Engineer delivering production-ready Android, iOS, Web and backend solutions — from architecture to store release.</p>
+        <div class="highlights">
+          <div><b>6+</b><span>YEARS IN FLUTTER</span></div>
+          <div><b>1 yr</b><span>NODE.JS BACKEND</span></div>
+          <div><b>A+</b><span>GRADUATION PROJECT</span></div>
+        </div>
       </div>
       <div class="about reveal">
-        <p>I'm a Senior Flutter Developer and Full-Stack Engineer with 6+ years of Flutter experience, extensive hands-on work with Firebase and Supabase, and around a year of backend development with Node.js and Express.</p>
-        <p>I've shipped apps across e-commerce, education, travel, healthcare, fitness and fintech — using Clean Architecture, BLoC/Cubit, secure authentication, payments, notifications, testing, CI/CD and App Store / Google Play releases.</p>
-        <p>I care about scalable architecture, performance, maintainability and modern AI-assisted engineering workflows.</p>
+        <p>6+ years building mobile applications and approximately 1 year of Node.js backend experience. Experienced in designing, developing, testing, and releasing production-ready solutions for Android, iOS, and Web, as well as backend services and REST APIs using Flutter/Dart, Node.js/Express, MongoDB, Firebase, and Supabase.</p>
+        <p>Strong background in Clean Architecture, SOLID, BLoC/Cubit, secure authentication, payments, notifications, automated testing, CI/CD, and application releases.</p>
+        <p>Focused on scalable architecture, maintainability, performance, security, and complete product delivery — with experience across commerce, education, travel, healthcare, fitness and fintech.</p>
       </div>
     </div>
 
@@ -183,7 +284,7 @@
         <h3>Technical skills</h3>
         <p>A practical toolkit for building, shipping, and maintaining modern applications.</p>
       </div>
-      <ul class="skill-grid" id="skills"></ul>
+      <div class="skill-groups" id="skills"></div>
     </div>
   </div>
 </section>
@@ -193,7 +294,7 @@
   <div class="container">
     <div class="intro reveal">
       <h2 class="big">Selected work</h2>
-      <p>Production apps across commerce, education, travel, healthcare, fitness and fintech. Each entry highlights the systems and integrations behind the product.</p>
+      <p>Production apps across travel, commerce, education, healthcare, fitness and fintech — including titles with 50M+ downloads. Each entry highlights the systems and integrations behind the product.</p>
     </div>
     <div class="grid" id="project-grid"></div>
   </div>
@@ -212,13 +313,11 @@
         <a href="cv.pdf" download class="btn btn-gold">Download CV ↓</a>
       </div>
     </div>
-    <div class="timeline reveal">
-      <div class="job"><h3>World Biters Company</h3><div class="when">Flutter Developer · 2024 – Present</div><p>Develop and maintain cross-platform Flutter apps across multiple business sectors — architecture, state management, REST APIs, Firebase/Supabase, testing, performance and releases.</p></div>
-      <div class="job"><h3>Trip.com (USA)</h3><div class="when">Flutter Developer</div><p>Worked on Flutter mobile features for a travel platform.</p></div>
-      <div class="job"><h3>Tjar (Saudi Arabia)</h3><div class="when">Flutter Developer</div><p>Built and maintained Flutter app features.</p></div>
-      <div class="job"><h3>Freelance Software Developer</h3><div class="when">Project-based · Upwork</div><p>Flutter and full-stack client solutions: API integrations, dashboards, Firebase/Supabase services and production features.</p></div>
-      <div class="job"><h3>B.Sc. Computers &amp; AI</h3><div class="when">Banha University · 2019 – 2023</div><p>Graduation project: A+.</p></div>
-    </div>
+    <div class="timeline reveal" id="timeline"></div>
+  </div>
+
+  <div class="container">
+    <div class="extra-grid" id="extra"></div>
   </div>
 </section>
 
@@ -229,15 +328,7 @@
     <p class="reveal">I'm open to collaborations, project inquiries, and new opportunities. Tell me what you're building.</p>
     <a href="mailto:kareememad852@gmail.com" class="btn btn-gold reveal">Email me →</a>
 
-    <div class="contact-grid reveal">
-      <a href="mailto:kareememad852@gmail.com"><small>✉ EMAIL</small><b>kareememad852@gmail.com</b></a>
-      <a href="tel:+201004632660"><small>☎ PHONE</small><b>+20 100 463 2660</b></a>
-      <a><small>⌖ LOCATION</small><b>Banha, Qalyubia, Egypt</b></a>
-      <!-- Replace the # with your real links -->
-      <a href="#" target="_blank"><small>in LINKEDIN</small><b>Kareem Emad</b></a>
-      <a href="https://github.com/kareeeeeeem" target="_blank"><small>⌥ GITHUB</small><b>@kareeeeeeem</b></a>
-      <a href="https://wa.me/201004632660" target="_blank"><small>◎ WHATSAPP</small><b>Message me</b></a>
-    </div>
+    <div class="contact-grid reveal" id="contact-grid"></div>
   </div>
 </section>
 
@@ -248,59 +339,306 @@
   </div>
 </footer>
 
+<!-- ===== LIGHTBOX ===== -->
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Project screenshots">
+  <div class="lb-head">
+    <div>
+      <div class="lb-title" id="lb-title"></div>
+      <div class="lb-sub" id="lb-sub"></div>
+    </div>
+    <button class="lb-close" id="lb-close" aria-label="Close gallery">✕</button>
+  </div>
+  <div class="lb-main">
+    <button class="lb-arrow" id="lb-prev" aria-label="Previous screenshot">‹</button>
+    <div class="lb-stage" id="lb-stage"></div>
+    <button class="lb-arrow" id="lb-next" aria-label="Next screenshot">›</button>
+  </div>
+  <div class="lb-thumbs" id="lb-thumbs"></div>
+</div>
+
 <script>
   // ===== EDIT YOUR DATA HERE =====
-  const skills = ["Flutter","Dart","Node.js","Express.js","Firebase","Supabase",
-    "MongoDB","PostgreSQL","REST APIs","Socket.IO","BLoC / Cubit","Riverpod / GetX",
-    "Clean Architecture","Testing & TDD","CI/CD","Git & GitHub","Kotlin / Swift","Payments Integration"];
+  const skillGroups = [
+    {title:"Mobile &amp; Cross-Platform", items:["Flutter","Dart","Native Android","Android","iOS","Flutter Web","Desktop","Kotlin","Swift","Expo"]},
+    {title:"Architecture &amp; State Management", items:["Clean Architecture","SOLID","MVVM","MVC","Repository Pattern","Feature-First","BLoC","Cubit","GetX","Riverpod","Provider","Dependency Injection"]},
+    {title:"Backend &amp; APIs", items:["Node.js","Express.js","RESTful APIs","Socket.IO","Authentication","Authorization","RBAC","API Integrations"]},
+    {title:"Cloud &amp; Databases", items:["Firebase","Supabase","Firestore","Firebase Auth","FCM","Storage","Crashlytics","MongoDB","Mongoose","PostgreSQL","MySQL"]},
+    {title:"Testing, Security &amp; DevOps", items:["Unit Testing","Widget Testing","Integration Testing","TDD","Mockito","BlocTest","Secure Storage","Certificate Pinning","Git","GitHub Actions","CI/CD","Codemagic","Fastlane","TestFlight","Google Play Console","App Store Connect","Xcode"]},
+    {title:"Integrations &amp; Web", items:["Stripe","PayPal","MyFatoorah","Google Maps API","Social Authentication","Camera / Sensor APIs","In-App Purchases","Deep Linking","QR Workflows","WordPress","HTML5","CSS3","JavaScript","TypeScript"]},
+  ];
 
-  // links: [{label:"App Store", url:"https://..."}]  — leave empty if no link
+  // ------------------------------------------------------------------
+  // PROJECT SCREENSHOTS — how to add images
+  // ------------------------------------------------------------------
+  // 1) Drop screenshots in:  images/projects/<slug>/1.jpg, 2.jpg, 3.jpg ...
+  //    (supported: .jpg | .jpeg | .png | .webp — numbered from 1)
+  // 2) OR set an explicit list on a project:
+  //    images: ["images/projects/trip-com/home.png", "images/projects/trip-com/search.png"]
+  // 3) type: "mobile" → shown inside a phone mockup (portrait)
+  //          "web"    → shown inside a browser mockup (landscape)
+  // Missing images simply show a "Screenshots coming soon" placeholder.
+  // ------------------------------------------------------------------
+  const IMG_BASE = "images/projects";
+  const IMG_EXTS = ["jpg", "jpeg", "png", "webp"];
+  const MAX_SHOTS = 10;
+
+  // links: [{label:"App Store", url:"https://..."}]
   const projects = [
-    {title:"matgrk Dashboard", desc:"Enterprise e-commerce management app for store owners and tenants to manage operations, real-time sales tracking and multi-branch inventory.",
-     tags:["Flutter","GetX / BLoC","Dio","Clean Architecture","Multi-tenancy","REST APIs"], links:[{label:"App Store",url:"#"},{label:"Google Play",url:"#"}]},
-    {title:"100 Platform", desc:"Learning management system for Qudurat preparation with course enrollment, video streaming and interactive quizzes.",
-     tags:["Flutter","BLoC","Dio","Flavors","Clean Architecture"], links:[{label:"App Store",url:"#"},{label:"Google Play",url:"#"}]},
-    {title:"triptravel", desc:"Travel video platform and booking system for flights, hotels, car rentals and tour packages with smart search and personalized itineraries.",
-     tags:["Flutter","BLoC","PostgreSQL","Firebase","Stripe / PayPal / MyFatoorah"], links:[{label:"App Store",url:"#"},{label:"Google Play",url:"#"}]},
-    {title:"VIPS", desc:"Full-stack commerce, wallet and rewards platform — Flutter apps, Node.js backend, real-time communication, admin operations and audit logging.",
-     tags:["Flutter","Node.js","Express","Socket.IO","MongoDB","Wallet & Payments"], links:[]},
-    {title:"RCVRY Club", desc:"Athletic recovery booking platform with QR verification, loyalty points, tier progression and localized GCC pricing.",
-     tags:["Flutter","BLoC","REST APIs","QR Verification"], links:[{label:"Live platform",url:"#"}]},
-    {title:"Goda", desc:"Healthcare and doctor appointment app with patient registration, booking, medical profiles, notifications and payments.",
-     tags:["Flutter","BLoC","Firebase","REST APIs"], links:[{label:"Google Play",url:"#"}]},
-    {title:"Gym Management Platform", desc:"Modular gym platform with notifications, QR onboarding, workout management, video exercises and camera-based monitoring.",
-     tags:["Flutter","Clean Architecture","BLoC","Firebase"], links:[{label:"GitHub",url:"#"}]},
-    {title:"Responsive Dashboard", desc:"A responsive dashboard for managing operational data with adaptable layouts across devices.",
-     tags:["Flutter","BLoC","Responsive UI"], links:[{label:"GitHub",url:"#"}]},
+    {slug:"trip-com", type:"mobile",
+     title:"Trip.com — Travel & Booking Platform",
+     desc:"Core travel-booking workflows covering flights, hotels, car rentals, and customized tour packages. Implemented smart search, availability filtering, personalized itineraries, authentication, role-based permissions, notifications, and payment-ready booking workflows.",
+     metric:"50M+ Google Play downloads · 4.7/5 rating · 1M+ reviews",
+     tags:["Flutter","Dart","BLoC","Dio","REST APIs","PostgreSQL","Firebase"],
+     links:[{label:"Google Play",url:"https://play.google.com/store/apps/details?id=ctrip.english"},{label:"App Store",url:"https://apps.apple.com/eg/app/trip-com-flight-hotel-train/id681752345"}]},
+    {slug:"tjar", type:"mobile",
+     title:"Tjar — Commerce & Store Management",
+     desc:"Developed and maintained commerce and store-management features supporting business operations, store workflows, and day-to-day management tasks, with responsive interfaces and production-ready mobile workflows.",
+     metric:"1K+ Google Play downloads · 4.4/5 App Store rating",
+     tags:["Flutter","Dart","REST APIs"],
+     links:[{label:"Google Play",url:"https://play.google.com/store/apps/details?id=com.tjar.tjar_app"},{label:"App Store",url:"https://apps.apple.com/us/app/tjar-%D8%AA%D8%AC%D8%A7%D8%B1/id6511244018"}]},
+    {slug:"100-academy", type:"mobile",
+     title:"100 Academy — Learning Management System",
+     desc:"Complete learning-management application for Qudurat preparation, enabling students to access courses, video lessons, assessments, and structured learning content. Implemented course enrollment, HLS video streaming, interactive quizzes, secure authentication, and REST API integrations.",
+     tags:["Flutter","Dart","BLoC","Dio","Clean Architecture"],
+     links:[{label:"Google Play",url:"https://play.google.com/store/apps/details?id=com.kareem.lms"},{label:"App Store",url:"https://apps.apple.com/us/app/100-%D9%84%D9%84%D9%82%D8%AF%D8%B1%D8%A7%D8%AA/id6787114587"}]},
+    {slug:"talabatek", type:"mobile",
+     title:"Talabatek — Ordering & Delivery App",
+     desc:"Customer-facing restaurant discovery, cart, ordering, and delivery workflows for a multi-merchant food-ordering application, published on Google Play.",
+     metric:"10K+ Google Play downloads",
+     tags:["Flutter","REST APIs"],
+     links:[{label:"Google Play",url:"https://play.google.com/store/apps/details?id=com.talabatek.app"}]},
+    {slug:"rcvry-club", type:"mobile",
+     title:"RCVRY Club — Athletic Recovery Platform",
+     desc:"Booking and session-management features for an athletic recovery platform, implementing QR verification, loyalty points, membership tiers, and localized GCC pricing workflows.",
+     tags:["Flutter","Dart","BLoC","REST APIs","QR Verification","Dio"],
+     links:[{label:"Website",url:"https://rcvryclub.tech/"}]},
+    {slug:"goda", type:"mobile",
+     title:"Goda — Healthcare & Doctor Appointments",
+     desc:"Healthcare workflows for patient registration, doctor appointment booking, medical profiles, consultations, notifications, localization, and payment integration.",
+     metric:"1K+ Google Play downloads",
+     tags:["Flutter","Dart","BLoC","REST APIs","Firebase"],
+     links:[{label:"Google Play",url:"https://play.google.com/store/apps/details?id=com.jawda.appp"}]},
+    {slug:"medtrack", type:"mobile",
+     title:"MedTrack — Medication Management",
+     desc:"Medication-management application for organizing medicines and dosage schedules with daily reminders and offline support.",
+     tags:["Medication Scheduling","Daily Reminders","Offline Support"],
+     links:[{label:"Google Play",url:"https://play.google.com/store/apps/details?id=com.michtechno.medtrack"}]},
+    {slug:"sanad", type:"web",
+     title:"SANAD — Home Healthcare Platform",
+     desc:"Contributed to a multi-platform healthcare solution comprising patient and nurse applications plus an administrative dashboard. Implemented workflows for home nursing, medical services, appointment bookings, patient requests, and administrative operations.",
+     tags:["Flutter","Spring Boot","Java 21","PostgreSQL","React","TypeScript"],
+     links:[], note:"Private Project — Available Upon Request"},
+    {slug:"master-key-academy", type:"mobile",
+     title:"Master Key Academy — Educational Platform",
+     desc:"Comprehensive Saudi educational platform for courses, video lectures, assessments, examinations, and structured learning resources — delivered with Clean Architecture and BLoC-based state management.",
+     metric:"45+ screens · 21+ API endpoints · 500+ automated tests",
+     tags:["Flutter","Dart","BLoC","Clean Architecture","REST APIs","HLS"],
+     links:[], note:"Private Project — Available Upon Request"},
+    {slug:"gym-management", type:"mobile",
+     title:"Enterprise Gym Management & Training",
+     desc:"Modular gym-management and training features including notifications, QR-based onboarding, workout planning, exercise media, and camera-based monitoring functionality.",
+     tags:["Flutter","Clean Architecture","BLoC","Firebase"],
+     links:[{label:"GitHub Profile",url:"https://github.com/kareeeeeeem"}]},
+    {slug:"vips", type:"web",
+     title:"VIPS — Commerce, Wallet & Rewards",
+     desc:"End-to-end Flutter and Node.js functionality for a commerce, wallet, and rewards platform, implementing payment workflows, merchant administration, Socket.IO real-time communication, notifications, RBAC, and transaction validation.",
+     tags:["Flutter","Node.js","Express","Socket.IO","MongoDB","REST APIs"],
+     links:[{label:"GitHub Profile",url:"https://github.com/kareeeeeeem"}]},
+  ];
+
+  const jobs = [
+    {title:"Tjar · Flutter Developer", when:'Saudi Arabia · <a href="https://tjar.sa/" target="_blank" rel="noopener">Company Website ↗</a>',
+     desc:"Developed commerce and store-management features for a Flutter mobile application. Implemented production-ready interfaces and mobile workflows aligned with business requirements."},
+    {title:"Trip.com · Flutter Developer", when:'USA · <a href="https://us.trip.com/" target="_blank" rel="noopener">Company Website ↗</a>',
+     desc:"Developed and maintained Flutter features, reusable widgets, responsive interfaces, and mobile workflows. Improved usability, maintainability, and consistency across mobile platforms."},
+    {title:"World Biters Company · Flutter Developer", when:"Egypt · 2024 – Present",
+     desc:"Develop and maintain cross-platform Flutter applications across multiple business sectors. Implement scalable architecture, state management, reusable components, and responsive interfaces. Integrate REST APIs, Firebase/Supabase services, authentication, notifications, and third-party solutions. Handle debugging, testing, performance optimization, release preparation, and collaboration with design/backend teams."},
+    {title:"Freelance Software Developer", when:'Remote · Project-Based · <a href="https://www.upwork.com/freelancers/~017dd104ab82aa1939" target="_blank" rel="noopener">Upwork Profile ↗</a>',
+     desc:"Deliver customized Flutter and full-stack-oriented client solutions. Build API integrations, dashboards, backend-connected workflows, and production application features using Firebase, Supabase, REST APIs, with debugging, maintenance, and ongoing improvements."},
+  ];
+
+  const extras = [
+    {title:"Education", body:`
+      <ul>
+        <li><b>B.Sc. in Computers and Artificial Intelligence</b><span>Banha University · 2019 – 2023</span></li>
+        <li><b>Graduation Project: A+</b><span>IEEE BUB · 2019 — coordinated technical workshops and project teams.</span></li>
+        <li><b>Military Service — Egyptian Armed Forces</b><span>2024 – 2025 · Completed with a Good Conduct Award</span></li>
+      </ul>`},
+    {title:"Professional Strengths", body:`
+      <ul>
+        <li><b>Ways of working</b><span>Agile/Scrum · Jira · Trello · Project Coordination</span></li>
+        <li><b>Leadership &amp; quality</b><span>Technical Mentoring · Code Review · Technical Documentation</span></li>
+        <li><b>Soft skills</b><span>Cross-Cultural Communication · Problem Solving · Team Collaboration</span></li>
+        <li><b>Languages</b><span>Arabic: Native · English: Professional Working Proficiency</span></li>
+      </ul>`},
+    {title:"Additional Project Experience", body:`
+      <p>Worked on additional commercial and enterprise software solutions under confidentiality agreements (NDAs), including complex on-demand application workflows.</p>
+      <div class="note">Further project details are available upon request where disclosure is permitted.</div>`},
+    {title:"Let's build something", body:`
+      <p>Available for freelance engagements, long-term collaborations, and full-time opportunities across mobile and full-stack.</p>
+      <a href="#contact" class="btn btn-gold">Get in touch →</a>`},
+  ];
+
+  const contacts = [
+    {label:"✉ EMAIL", value:"kareememad852@gmail.com", href:"mailto:kareememad852@gmail.com"},
+    {label:"☎ PHONE", value:"+20 100 463 2660", href:"tel:+201004632660"},
+    {label:"⌖ LOCATION", value:"Banha, Qalyubia, Egypt"},
+    {label:"in LINKEDIN", value:"Kareem Emad", href:"https://www.linkedin.com/in/kareem-emad-1a4827387/"},
+    {label:"⌥ GITHUB", value:"@kareeeeeeem", href:"https://github.com/kareeeeeeem"},
+    {label:"◎ UPWORK", value:"Freelance Profile", href:"https://www.upwork.com/freelancers/~017dd104ab82aa1939"},
+    {label:"◈ PORTFOLIO", value:"kareeeeeeem.github.io", href:"https://kareeeeeeem.github.io/"},
+    {label:"◎ WHATSAPP", value:"Message me", href:"https://wa.me/201004632660"},
+    {label:"↓ CV", value:"Download PDF", href:"cv.pdf"},
   ];
   // ===============================
 
-  document.getElementById("skills").innerHTML = skills.map(s => `<li>${s}</li>`).join("");
+  // ---- helpers ----
+  const esc = s => String(s).replace(/&(?![a-zA-Z#]+;)/g, "&amp;").replace(/"/g, "&quot;");
 
-  document.getElementById("project-grid").innerHTML = projects.map((p, i) => {
-    const wide = i % 3 === 0 || (i === projects.length - 1 && i % 3 === 1); // 1 wide, 2 half...
-    const links = p.links.length
-      ? p.links.map(l => `<a href="${l.url}" target="_blank">${l.label} ↗</a>`).join("")
-      : "<span></span>";
-    return `
-      <div class="card reveal ${wide ? "wide" : ""}">
-        <div class="num">${String(i + 1).padStart(2, "0")}</div>
-        <div class="body">
-          <h3>${p.title}</h3>
-          <p>${p.desc}</p>
-          <ul>${p.tags.map(t => `<li>${t}</li>`).join("")}</ul>
-          <div class="foot"><div>${links}</div><small>Source not publicly listed</small></div>
-        </div>
-      </div>`;
+  function probeImage(src){
+    return new Promise(resolve => {
+      const im = new Image();
+      im.onload = () => resolve(src);
+      im.onerror = () => resolve(null);
+      im.src = encodeURI(src);
+    });
+  }
+
+  async function findImages(p){
+    if(Array.isArray(p.images) && p.images.length) return p.images;
+    const dir = `${IMG_BASE}/${p.slug}/`;
+    for(const ext of IMG_EXTS){
+      const first = `${dir}1.${ext}`;
+      if(await probeImage(first)){
+        const all = [first];
+        for(let i = 2; i <= MAX_SHOTS; i++){
+          const next = `${dir}${i}.${ext}`;
+          if(await probeImage(next)) all.push(next);
+          else break;
+        }
+        return all;
+      }
+    }
+    return [];
+  }
+
+  // ---- render static sections ----
+  document.getElementById("skills").innerHTML = skillGroups.map(g => `
+    <div class="skill-group">
+      <h4>${g.title}</h4>
+      <ul class="skill-grid">${g.items.map(s => `<li>${s}</li>`).join("")}</ul>
+    </div>`).join("");
+
+  document.getElementById("timeline").innerHTML = jobs.map(j => `
+    <div class="job"><h3>${j.title}</h3><div class="when">${j.when}</div><p>${j.desc}</p></div>`).join("");
+
+  document.getElementById("extra").innerHTML = extras.map(e => `
+    <div class="extra-card reveal"><h3>${e.title}</h3>${e.body}</div>`).join("");
+
+  document.getElementById("contact-grid").innerHTML = contacts.map(c => {
+    const inner = `<small>${c.label}</small><b>${c.value}</b>`;
+    return c.href
+      ? `<a href="${c.href}"${c.href.startsWith("http") ? ' target="_blank" rel="noopener"' : c.href === "cv.pdf" ? " download" : ""}>${inner}</a>`
+      : `<a>${inner}</a>`;
   }).join("");
 
   document.getElementById("year").textContent = new Date().getFullYear();
 
-  // blur-in on scroll
-  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("show")), {threshold: .15});
-  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+  // ---- adaptive frame sizing (fit each screenshot without cropping) ----
+  function fitFrames(root){
+    (root || document).querySelectorAll(".stage img, .lb-stage img").forEach(img => {
+      const apply = () => {
+        if(!img.naturalWidth || !img.naturalHeight) return;
+        const raw = img.naturalWidth / img.naturalHeight;
+        const browser = img.closest(".browser");
+        if(browser){
+          img.style.aspectRatio = String(Math.min(2.1, Math.max(1.15, raw)));
+        } else {
+          const frame = img.closest(".phone, .lb-device");
+          if(frame) frame.style.aspectRatio = String(Math.min(0.62, Math.max(0.4, raw)));
+        }
+      };
+      if(img.complete) apply();
+      else img.addEventListener("load", apply, {once:true});
+    });
+  }
 
-  // active nav link
+  // ---- project media HTML ----
+  function stageHTML(p, i, imgs){
+    const num = String(i + 1).padStart(2, "0");
+    if(!imgs.length){
+      return `<div class="stage">
+        <span class="badge">${num}</span>
+        <div class="phones">
+          <div class="phone ghost">
+            <span class="ghero"></span>
+            <i class="gline w90"></i><i class="gline w70"></i><i class="gline w80"></i><i class="gline w60"></i><i class="gline w50"></i>
+          </div>
+        </div>
+        <span class="coming">SCREENSHOTS COMING SOON</span>
+      </div>`;
+    }
+    const shots = imgs.length > 1 ? `<span class="shots">${imgs.length} SHOTS</span>` : "";
+    if(p.type === "web"){
+      const main = imgs[0];
+      return `<div class="stage clickable" data-pj="${i}" data-idx="0">
+        <span class="badge">${num}</span>
+        <div class="browser stack">
+          <div class="browser-bar"><i></i><i></i><i></i><span class="pill"></span></div>
+          <img class="bimg bimg-main" src="${esc(main)}" alt="${esc(p.title)} screenshot" loading="lazy">
+        </div>
+        ${shots}
+      </div>`;
+    }
+    const main = imgs[0];
+    const left = imgs[2] ? `<div class="phone side left" data-idx="2"><img src="${esc(imgs[2])}" alt="" loading="lazy"></div>` : "";
+    const right = imgs[1] ? `<div class="phone side right" data-idx="1"><img src="${esc(imgs[1])}" alt="" loading="lazy"></div>` : "";
+    return `<div class="stage clickable" data-pj="${i}" data-idx="0">
+      <span class="badge">${num}</span>
+      <div class="phones">
+        ${left}${right}
+        <div class="phone main" data-idx="0"><img src="${esc(main)}" alt="${esc(p.title)} screenshot" loading="lazy"></div>
+      </div>
+      ${shots}
+    </div>`;
+  }
+
+  // ---- render projects (async: auto-discover screenshots) ----
+  let currentProjectImages = [];
+  Promise.all(projects.map(findImages)).then(allImgs => {
+    currentProjectImages = allImgs;
+    document.getElementById("project-grid").innerHTML = projects.map((p, i) => {
+      const imgs = allImgs[i] || [];
+      const wide = i % 3 === 0 || i === projects.length - 1; // 1 wide, 2 half...
+      const links = p.links.length
+        ? p.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("")
+        : "<span></span>";
+      const note = p.note || "Source code not publicly listed";
+      const metric = p.metric ? `<p class="metric">${p.metric}</p>` : "";
+      return `
+        <div class="card reveal ${wide ? "wide" : ""}">
+          ${stageHTML(p, i, imgs)}
+          <div class="body">
+            <h3>${p.title}</h3>
+            <p>${p.desc}</p>
+            ${metric}
+            <ul>${p.tags.map(t => `<li>${t}</li>`).join("")}</ul>
+            <div class="foot"><div>${links}</div><small>${note}</small></div>
+          </div>
+        </div>`;
+    }).join("");
+
+    fitFrames();
+    initReveal();
+  });
+
+  // ---- reveal animation ----
+  function initReveal(){
+    const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("show")), {threshold: .15});
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+  }
+
+  // ---- active nav link ----
   const navLinks = document.querySelectorAll(".links a");
   window.addEventListener("scroll", () => {
     let current = "home";
@@ -308,6 +646,99 @@
     navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + current));
   });
   navLinks.forEach(a => a.addEventListener("click", () => document.querySelector(".links").classList.remove("open")));
+
+  // ---- lightbox gallery ----
+  const lb = {pj:-1, idx:0, imgs:[], type:"mobile"};
+  const lbEl = document.getElementById("lightbox");
+  const lbTitle = document.getElementById("lb-title");
+  const lbSub = document.getElementById("lb-sub");
+  const lbStage = document.getElementById("lb-stage");
+  const lbThumbs = document.getElementById("lb-thumbs");
+  const lbPrev = document.getElementById("lb-prev");
+  const lbNext = document.getElementById("lb-next");
+
+  function renderLb(){
+    const p = projects[lb.pj];
+    const imgs = lb.imgs;
+    if(!p || !imgs.length) return;
+    lbTitle.textContent = p.title;
+    lbSub.textContent = `SCREENSHOT ${lb.idx + 1} / ${imgs.length}`;
+    if(lb.type === "web"){
+      lbStage.innerHTML = `<img class="lb-shot" src="${esc(imgs[lb.idx])}" alt="${esc(p.title)} screenshot ${lb.idx + 1}">`;
+      lbThumbs.querySelectorAll(".lb-thumb").forEach((t, i) => t.classList.toggle("active", i === lb.idx));
+    } else {
+      lbStage.innerHTML = `<div class="lb-device"><img src="${esc(imgs[lb.idx])}" alt="${esc(p.title)} screenshot ${lb.idx + 1}"></div>`;
+      lbThumbs.querySelectorAll(".lb-thumb").forEach((t, i) => t.classList.toggle("active", i === lb.idx));
+    }
+    fitFrames(lbStage);
+    lbPrev.disabled = imgs.length < 2;
+    lbNext.disabled = imgs.length < 2;
+    const active = lbThumbs.querySelectorAll(".lb-thumb")[lb.idx];
+    if(active) active.scrollIntoView({block:"nearest", inline:"center", behavior:"smooth"});
+  }
+
+  function openLightbox(pj, idx){
+    const imgs = (currentProjectImages[pj] || []);
+    if(!imgs.length) return;
+    lb.pj = pj; lb.idx = Math.max(0, Math.min(idx || 0, imgs.length - 1));
+    lb.imgs = imgs; lb.type = projects[pj].type || "mobile";
+    lbThumbs.innerHTML = imgs.map((src, i) =>
+      `<button class="lb-thumb ${lb.type === "web" ? "landscape" : "portrait"}" data-i="${i}" aria-label="Screenshot ${i + 1}">
+        <img src="${esc(src)}" alt="" loading="lazy">
+      </button>`).join("");
+    lbEl.classList.add("open");
+    document.body.classList.add("no-scroll");
+    renderLb();
+  }
+
+  function closeLightbox(){
+    lbEl.classList.remove("open");
+    document.body.classList.remove("no-scroll");
+    lb.pj = -1;
+  }
+
+  function stepLb(dir){
+    if(lb.pj < 0 || !lb.imgs.length) return;
+    lb.idx = (lb.idx + dir + lb.imgs.length) % lb.imgs.length;
+    renderLb();
+  }
+
+  document.getElementById("project-grid").addEventListener("click", e => {
+    const stageEl = e.target.closest(".stage.clickable");
+    if(!stageEl) return;
+    const pj = +stageEl.dataset.pj;
+    const inner = e.target.closest("[data-idx]");
+    const idx = inner ? +inner.dataset.idx : (+stageEl.dataset.idx || 0);
+    openLightbox(pj, idx);
+  });
+
+  lbThumbs.addEventListener("click", e => {
+    const t = e.target.closest(".lb-thumb");
+    if(!t) return;
+    lb.idx = +t.dataset.i;
+    renderLb();
+  });
+  document.getElementById("lb-close").addEventListener("click", closeLightbox);
+  lbPrev.addEventListener("click", () => stepLb(-1));
+  lbNext.addEventListener("click", () => stepLb(1));
+  lbEl.addEventListener("click", e => { if(e.target === lbEl) closeLightbox(); });
+
+  document.addEventListener("keydown", e => {
+    if(lb.pj < 0) return;
+    if(e.key === "Escape") closeLightbox();
+    else if(e.key === "ArrowLeft") stepLb(-1);
+    else if(e.key === "ArrowRight") stepLb(1);
+  });
+
+  // touch swipe
+  let touchX = null;
+  lbStage.addEventListener("touchstart", e => { touchX = e.touches[0].clientX; }, {passive:true});
+  lbStage.addEventListener("touchend", e => {
+    if(touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    touchX = null;
+    if(Math.abs(dx) > 45) stepLb(dx < 0 ? 1 : -1);
+  }, {passive:true});
 </script>
 </body>
 </html>
