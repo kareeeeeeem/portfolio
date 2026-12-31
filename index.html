@@ -108,10 +108,11 @@
   .stage.clickable:hover::after{opacity:1;transform:scale(1)}
   .badge{position:absolute;top:12px;left:12px;z-index:5;font-family:"Playfair Display",serif;font-weight:800;font-size:32px;line-height:1;color:var(--gold);background:rgba(48,14,20,.72);border:1px solid var(--line);border-radius:10px;padding:4px 12px;backdrop-filter:blur(6px)}
   .shots{position:absolute;bottom:12px;right:12px;z-index:5;font-size:11px;font-weight:700;letter-spacing:1px;color:var(--gold);background:rgba(48,14,20,.72);border:1px solid var(--line);border-radius:20px;padding:5px 12px;backdrop-filter:blur(6px)}
+  .vbadge{position:absolute;bottom:12px;left:12px;z-index:5;font-size:11px;font-weight:700;letter-spacing:1px;color:var(--wine);background:var(--gold);border-radius:20px;padding:5px 12px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
   .phones{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:250px}
   .phone{position:relative;height:100%;aspect-ratio:9/18.5;border-radius:22px;border:5px solid #140508;background:#000;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.55),0 0 0 1px rgba(232,193,95,.35)}
   .phone::before{content:"";position:absolute;top:7px;left:50%;transform:translateX(-50%);width:34%;height:10px;border-radius:20px;background:#140508;z-index:2}
-  .phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
+  .phone img,.phone video{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;background:#000}
   .phone.main{position:relative;z-index:2;transition:transform .45s ease}
   .stage.clickable:hover .phone.main{transform:translateY(-5px)}
   .phone.side{position:absolute;top:50%;height:88%;opacity:.92;filter:saturate(.92)}
@@ -147,6 +148,7 @@
   .lb-main{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:16px;padding:20px 18px 6px}
   .lb-stage{flex:1;min-width:0;height:100%;display:flex;align-items:center;justify-content:center}
   .lb-shot{max-height:100%;max-width:100%;object-fit:contain;display:block;border-radius:16px;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.65);animation:shotIn .35s ease}
+  .lb-video{max-height:100%;max-width:min(100%,480px);border-radius:16px;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.65);background:#000;display:block;animation:shotIn .35s ease}
   .lb-device{height:100%;max-height:640px;aspect-ratio:9/18.5;border-radius:34px;border:8px solid #120507;background:#000;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.65),0 0 0 1px rgba(232,193,95,.4);animation:shotIn .35s ease;position:relative}
   .lb-device::before{content:"";position:absolute;top:12px;left:50%;transform:translateX(-50%);width:32%;height:16px;border-radius:20px;background:#120507;z-index:2}
   .lb-device img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
@@ -427,7 +429,8 @@
      desc:"Medication-management application for organizing medicines and dosage schedules with daily reminders and offline support.",
      tags:["Medication Scheduling","Daily Reminders","Offline Support"],
      links:[{label:"Google Play",url:"https://play.google.com/store/apps/details?id=com.michtechno.medtrack"}]},
-    {slug:"sanad", type:"web",
+    {slug:"sanad", type:"mobile",
+     video:"images/projects/sanad/demo.mp4", poster:"images/projects/sanad/poster.jpg",
      title:"SANAD — Home Healthcare Platform",
      desc:"Contributed to a multi-platform healthcare solution comprising patient and nurse applications plus an administrative dashboard. Implemented workflows for home nursing, medical services, appointment bookings, patient requests, and administrative operations.",
      tags:["Flutter","Spring Boot","Java 21","PostgreSQL","React","TypeScript"],
@@ -570,6 +573,17 @@
   // ---- project media HTML ----
   function stageHTML(p, i, imgs){
     const num = String(i + 1).padStart(2, "0");
+    if(p.video){
+      return `<div class="stage clickable" data-pj="${i}" data-idx="0">
+        <span class="badge">${num}</span>
+        <div class="phones">
+          <div class="phone main" style="aspect-ratio:0.5625">
+            <video src="${esc(p.video)}"${p.poster ? ` poster="${esc(p.poster)}"` : ""} muted loop playsinline preload="metadata"></video>
+          </div>
+        </div>
+        <span class="vbadge">▶ VIDEO</span>
+      </div>`;
+    }
     if(!imgs.length){
       return `<div class="stage">
         <span class="badge">${num}</span>
@@ -640,12 +654,30 @@
 
     fitFrames();
     initReveal();
+    initVideos();
   });
 
   // ---- reveal animation ----
   function initReveal(){
     const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("show")), {threshold: .15});
     document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+  }
+
+  // ---- autoplay muted preview videos when in view ----
+  function initVideos(){
+    const vids = document.querySelectorAll(".stage video");
+    if(!vids.length) return;
+    const vio = new IntersectionObserver(es => es.forEach(en => {
+      const v = en.target;
+      if(en.isIntersecting){
+        v.muted = true;
+        const pr = v.play();
+        if(pr && pr.catch) pr.catch(() => {});
+      } else {
+        v.pause();
+      }
+    }), {threshold: .35});
+    vids.forEach(v => vio.observe(v));
   }
 
   // ---- active nav link ----
@@ -658,7 +690,7 @@
   navLinks.forEach(a => a.addEventListener("click", () => document.querySelector(".links").classList.remove("open")));
 
   // ---- lightbox gallery ----
-  const lb = {pj:-1, idx:0, imgs:[], type:"mobile"};
+  const lb = {pj:-1, idx:0, imgs:[], type:"mobile", video:null};
   const lbEl = document.getElementById("lightbox");
   const lbTitle = document.getElementById("lb-title");
   const lbSub = document.getElementById("lb-sub");
@@ -670,7 +702,7 @@
   function renderLb(){
     const p = projects[lb.pj];
     const imgs = lb.imgs;
-    if(!p || !imgs.length) return;
+    if(!p || lb.video || !imgs.length) return;
     lbTitle.textContent = p.title;
     lbSub.textContent = `SCREENSHOT ${lb.idx + 1} / ${imgs.length}`;
     if(lb.type === "web" || lb.type === "plain"){
@@ -688,10 +720,25 @@
   }
 
   function openLightbox(pj, idx){
+    const p = projects[pj];
+    if(!p) return;
+    if(p.video){
+      lb.pj = pj; lb.idx = 0; lb.imgs = []; lb.video = p.video; lb.type = "video";
+      lbTitle.textContent = p.title;
+      lbSub.textContent = "PROJECT VIDEO";
+      lbThumbs.innerHTML = "";
+      lbStage.innerHTML = `<video class="lb-video" src="${esc(p.video)}"${p.poster ? ` poster="${esc(p.poster)}"` : ""} controls autoplay playsinline></video>`;
+      lbPrev.disabled = true;
+      lbNext.disabled = true;
+      lbEl.classList.add("open");
+      document.body.classList.add("no-scroll");
+      return;
+    }
     const imgs = (currentProjectImages[pj] || []);
     if(!imgs.length) return;
     lb.pj = pj; lb.idx = Math.max(0, Math.min(idx || 0, imgs.length - 1));
-    lb.imgs = imgs; lb.type = projects[pj].type || "mobile";
+    lb.video = null;
+    lb.imgs = imgs; lb.type = p.type || "mobile";
     lbThumbs.innerHTML = imgs.map((src, i) =>
       `<button class="lb-thumb ${lb.type === "mobile" ? "portrait" : "landscape"}" data-i="${i}" aria-label="Screenshot ${i + 1}">
         <img src="${esc(src)}" alt="" loading="lazy">
@@ -704,11 +751,13 @@
   function closeLightbox(){
     lbEl.classList.remove("open");
     document.body.classList.remove("no-scroll");
-    lb.pj = -1;
+    const v = lbStage.querySelector("video");
+    if(v){ v.pause(); lbStage.innerHTML = ""; }
+    lb.pj = -1; lb.video = null;
   }
 
   function stepLb(dir){
-    if(lb.pj < 0 || !lb.imgs.length) return;
+    if(lb.pj < 0 || lb.video || !lb.imgs.length) return;
     lb.idx = (lb.idx + dir + lb.imgs.length) % lb.imgs.length;
     renderLb();
   }
